@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18       
+    environment:
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: ticketing_dev
+      POSTGRES_DB: ticketing
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql  
+
+  valkey:
+    image: valkey/valkey:8
+    ports:
+      - "6379:6379"
+
+volumes:
+  db-data:                         
