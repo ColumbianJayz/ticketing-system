@@ -57,5 +57,5 @@ If I can't explain it, it doesn't merge.
 - Every migration has a working down migration
 
 ## Still to decide
-- TODO: other migrations (plain tables/FKs) — handwritten or drafted?
+- TODO: I handwrite the first two migrations, Claude Code drafts the rest following your pattern, and the guard index is handwritten.
 - TODO: tests — does Claude draft tests for review, or do I write them?
