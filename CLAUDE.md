@@ -50,7 +50,7 @@ If I can't explain it, it doesn't merge.
 - Migrations: golang-migrate, plain SQL, separate .up/.down files
 - Local dev: Docker Compose (Postgres + Redis)
 - Cloud (later): AWS Lambda, RDS + RDS Proxy
-- Language: TODO (decide before M2)
+- Language: TypeScript
 
 ## Conventions
 - Migrations live in: TODO (e.g. db/migrations/)
