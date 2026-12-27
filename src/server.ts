@@ -2,6 +2,8 @@ import { createServer, type ServerResponse } from "node:http";
 import { config } from "./config.ts";
 import { checkDatabase } from "./db.ts";
 import { handleHealth } from "./handlers/health.ts";
+import { handleShowSeats } from "./handlers/show-seats.ts";
+import { getShowSeats, showExists } from "./queries/shows.ts";
 
 function sendJson(res: ServerResponse, statusCode: number, body: unknown): void {
   res.writeHead(statusCode, { "Content-Type": "application/json" });
@@ -9,8 +11,17 @@ function sendJson(res: ServerResponse, statusCode: number, body: unknown): void 
 }
 
 const server = createServer(async (req, res) => {
-  if (req.method === "GET" && req.url === "/health") {
+  const path = (req.url ?? "/").split("?")[0];
+
+  if (req.method === "GET" && path === "/health") {
     const response = await handleHealth(checkDatabase);
+    sendJson(res, response.statusCode, response.body);
+    return;
+  }
+
+  const showSeatsMatch = path.match(/^\/shows\/([^/]+)\/seats$/);
+  if (req.method === "GET" && showSeatsMatch) {
+    const response = await handleShowSeats(showSeatsMatch[1], showExists, getShowSeats);
     sendJson(res, response.statusCode, response.body);
     return;
   }
