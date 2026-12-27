@@ -42,3 +42,15 @@ export async function getShowSeats(showId: number): Promise<Seat[]> {
     priceCents: row.price_cents,
   }));
 }
+
+export async function getSoldSeatIds(showId: number): Promise<number[]> {
+  const result = await pool.query<{ id: string }>(
+    `SELECT id
+     FROM show_seats
+     WHERE show_id = $1 AND status = 'sold'
+     ORDER BY id`,
+    [showId],
+  );
+
+  return result.rows.map((row) => Number(row.id));
+}

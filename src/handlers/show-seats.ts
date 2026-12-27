@@ -1,3 +1,5 @@
+import { parseShowId } from "./show-id.ts";
+
 export type Seat = {
   id: number;
   section: string;
@@ -16,8 +18,8 @@ export async function handleShowSeats(
   showExists: (showId: number) => Promise<boolean>,
   getShowSeats: (showId: number) => Promise<Seat[]>,
 ): Promise<ShowSeatsResponse> {
-  const showId = Number(rawShowId);
-  if (!/^[1-9]\d*$/.test(rawShowId) || !Number.isSafeInteger(showId)) {
+  const showId = parseShowId(rawShowId);
+  if (showId === null) {
     return {
       statusCode: 400,
       body: { error: `Show id must be a positive integer, got: ${rawShowId}` },
